@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es" class="overflow-x-hidden max-w-full scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sync Bot es un poderoso bot de Discord con funciones avanzadas de moderación, música, sorteos y mucho más.">
+    <title>Sync Bot | Premium Discord Bot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --color-primary: #ffffff;
+            --color-primary-dark: #e5e5e5;
+            --color-bg: #111320;
+            --color-text: #ffffff;
+        }
+        
+        body {
+            background-color: var(--color-bg);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--color-text);
+        }
+        
+        .bg-gradient-primary {
+            background: #ffffff;
+        }
+        
+        .text-gradient {
+            color: #ffffff;
+        }
+        
+        .glow-primary {
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(26, 31, 41, 0.3) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .menu-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .menu-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+        
+        .menu-link:hover::after {
+            width: 100%;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute bg-white w-96 h-96 rounded-full blur-3xl opacity-5 -top-48 -left-48"></div>
+        <div class="absolute bg-gray-300 w-96 h-96 rounded-full blur-3xl opacity-5 top-1/4 right-0"></div>
+        <div class="absolute bg-white w-96 h-96 rounded-full blur-3xl opacity-5 bottom-0 left-1/3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-50 px-6 py-6 lg:px-16">
+        <div class="flex justify-between items-center">
+            <div class="flex gap-12 items-center">
+                <div class="flex gap-4 items-center">
+                    <img src="https://i.ibb.co/PzggSDNy/image.png" alt="Sync Bot Logo" class="logo-img rounded-xl glow-primary">
+                    <h2 class="text-3xl font-bold text-white">Sync Bot</h2>
+                </div>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#features" class="text-lg font-medium menu-link text-gray-400 hover:text-white">Características</a>
+                    <a href="#premium" class="text-lg font-medium menu-link text-gray-400 hover:text-white">Premium</a>
+                    <a href="#faq" class="text-lg font-medium menu-link text-gray-400 hover:text-white">FAQ</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#invite" class="hidden lg:flex items-center gap-2 px-6 py-3 bg-white text-gray-900 rounded-xl font-bold hover:bg-gray-200 transition-all">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                    </svg>
+                    Invitar Bot
+                </a>
+                <button id="menuBtn" class="lg:hidden p-2 text-white">
+                    <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden mt-6 p-6 rounded-2xl bg-gray-900/50 backdrop-blur-lg border border-gray-700">
+            <div class="flex flex-col gap-4">
+                <a href="#features" class="text-lg font-medium text-gray-400 hover:text-white">Características</a>
+                <a href="#premium" class="text-lg font-medium text-gray-400 hover:text-white">Premium</a>
+                <a href="#faq" class="text-lg font-medium text-gray-400 hover:text-white">FAQ</a>
+                <a href="#invite" class="px-6 py-3 bg-white text-gray-900 rounded-xl font-bold text-center hover:bg-gray-200 transition-all">Invitar Bot</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 px-6 py-20 lg:px-16">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="inline-block mb-6 px-6 py-2 bg-white/10 border border-white/20 rounded-full">
+                <span class="text-white font-semibold">✨ Nuevo bot de Discord</span>
+            </div>
+            <h1 class="text-5xl lg:text-7xl font-bold mb-6 text-white">
+                Potencia tu servidor con <br/>
+                <span class="text-white">Sync Bot</span>
+            </h1>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                El bot todo-en-uno para Discord con moderación avanzada, música de alta calidad, sorteos personalizables y mucho más.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#invite" class="px-8 py-4 bg-white text-gray-900 rounded-xl font-bold text-lg hover:bg-gray-200 transition-all glow-primary">
+                    Agregar a Discord
+                </a>
+                <a href="#premium" class="px-8 py-4 bg-white/10 border border-white/30 rounded-xl font-bold text-lg hover:bg-white/20 transition-colors text-white">
+                    Ver Premium
+                </a>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-20">
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-white mb-2">500K+</div>
+                    <div class="text-gray-400">Servidores</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-white mb-2">2M+</div>
+                    <div class="text-gray-400">Usuarios</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-white mb-2">99.9%</div>
+                    <div class="text-gray-400">Uptime</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-white mb-2">24/7</div>
+                    <div class="text-gray-400">Soporte</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="relative z-10 px-6 py-20 lg:px-16 bg-black/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-4 text-white">
+                    Características <span class="text-white">Increíbles</span>
+                </h2>
+                <p class="text-xl text-gray-400">Todo lo que necesitas para gestionar tu servidor</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card p-8 rounded-2xl card-hover">
+                    <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center mb-6">
+                        <svg width="28" height="28" fill="none" stroke="#111320" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Moderación Avanzada</h3>
+                    <p class="text-gray-400">Sistema completo de moderación con kicks, bans, warns, mutes y registro detallado.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card p-8 rounded-2xl card-hover">
+                    <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center mb-6">
+                        <svg width="28" height="28" fill="none" stroke="#111320" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Música HD</h3>
+                    <p class="text-gray-400">Reproduce música de YouTube, Spotify y más con calidad cristalina 24/7.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card p-8 rounded-2xl card-hover">
+                    <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center mb-6">
+                        <svg width="28" height="28" fill="none" stroke="#111320" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Sorteos Épicos</h3>
+                    <p class="text-gray-400">Crea sorteos personalizados con requisitos, roles y múltiples ganadores.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card p-8 rounded-2xl card-hover">
+                    <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center mb-6">
+                        <svg width="28" height="28" fill="none" stroke="#111320" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Mensajes Personalizados</h3>
+                    <p class="text-gray-400">Bienvenidas, despedidas y mensajes automáticos totalmente customizables.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card p-8 rounded-2xl card-hover">
+                    <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center mb-6">
+                        <svg width="28" height="28" fill="none" stroke="#111320" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Sistema de Niveles</h3>
+                    <p class="text-gray-400">Recompensa la actividad con niveles, XP y roles automáticos.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card p-8 rounded-2xl card-hover">
+                    <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center mb-6">
+                        <svg width="28" height="28" fill="none" stroke="#111320" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Super Rápido</h3>
+                    <p class="text-gray-400">Respuestas instantáneas con servidores optimizados en todo el mundo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Section -->
+    <section id="premium" class="relative z-10 px-6 py-20 lg:px-16">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-4 text-white">
+                    Sync Bot <span class="text-white">Premium</span>
+                </h2>
+                <p class="text-xl text-gray-400">Desbloquea todo el potencial de tu servidor</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Free Plan -->
+                <div class="p-8 rounded-2xl bg-white/5 border-2 border-white/10 card-hover">
+                    <h3 class="text-2xl font-bold mb-2 text-white">Gratis</h3>
+                    <div class="text-4xl font-bold text-white mb-6">0€</div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-300">Todas las funciones básicas</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-300">1 canal de bienvenida</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-300">5 sorteos activos</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 bg-white/10 border border-white/20 text-white rounded-xl font-bold hover:bg-white/20 transition-colors">
+                        Plan Actual
+                    </button>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="p-8 rounded-2xl bg-white/5 border-2 border-white relative card-hover transform scale-105">
+                    <div class="absolute -top-4 left-0 right-0 flex justify-center">
+                        <span class="px-6 py-2 bg-white text-gray-900 rounded-full text-sm font-bold">MÁS POPULAR</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-white">Premium</h3>
+                    <div class="text-4xl font-bold text-white mb-1">4.99€</div>
+                    <div class="text-gray-400 mb-6">/mes</div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-white">Todo lo del plan gratis</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-white">Canales ilimitados</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-white">Sorteos ilimitados</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-white">Sin anuncios</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-white">Soporte prioritario</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 bg-white text-gray-900 rounded-xl font-bold hover:bg-gray-200 transition-colors">
+                        Mejorar Ahora
+                    </button>
+                </div>
+
+                <!-- Lifetime Plan -->
+                <div class="p-8 rounded-2xl bg-white/5 border-2 border-white/10 card-hover">
+                    <h3 class="text-2xl font-bold mb-2 text-white">Lifetime</h3>
+                    <div class="text-4xl font-bold text-white mb-1">79.99€</div>
+                    <div class="text-gray-400 mb-6">pago único</div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-300">Todo lo de Premium</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-300">Acceso de por vida</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-300">Insignia exclusiva</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-300">Transferible</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 bg-white/10 border-2 border-white/30 text-white rounded-xl font-bold hover:bg-white/20 transition-colors">
+                        Comprar Lifetime
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="relative z-10 px-6 py-20 lg:px-16 bg-black/20">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-4 text-white">
+                    Preguntas <span class="text-white">Frecuentes</span>
+                </h2>
+                <p class="text-xl text-gray-400">¿Tienes dudas? Aquí están las respuestas</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="faq-item bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+                    <button class="faq-question w-full p-6 text-left flex justify-between items-center hover:bg-white/10 transition-colors">
+                        <span class="text-lg font-semibold text-white">¿Qué es Sync Bot?</span>
+                        <svg class="w-6 h-6 transform transition-transform text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="p-6 pt-0 text-gray-400">
+                            Sync Bot es un bot multipropósito para Discord que ofrece moderación avanzada, música de alta calidad, sistema de niveles, sorteos y muchas otras funciones para mejorar tu servidor.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+                    <button class="faq-question w-full p-6 text-left flex justify-between items-center hover:bg-white/10 transition-colors">
+                        <span class="text-lg font-semibold text-white">¿Es gratis usar Sync Bot?</span>
+                        <svg class="w-6 h-6 transform transition-transform text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="p-6 pt-0 text-gray-400">
+                            Sí, Sync Bot es completamente gratis con todas las funciones básicas. Premium desbloquea características avanzadas pero no es necesario para usar el bot.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+                    <button class="faq-question w-full p-6 text-left flex justify-between items-center hover:bg-white/10 transition-colors">
+                        <span class="text-lg font-semibold text-white">¿Puedo obtener reembolso?</span>
+                        <svg class="w-6 h-6 transform transition-transform text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="p-6 pt-0 text-gray-400">
+                            Ofrecemos reembolsos dentro de los primeros 7 días si no estás satisfecho. Contáctanos en nuestro servidor de Discord para procesarlo.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+                    <button class="faq-question w-full p-6 text-left flex justify-between items-center hover:bg-white/10 transition-colors">
+                        <span class="text-lg font-semibold text-white">¿Cómo configuro el bot?</span>
+                        <svg class="w-6 h-6 transform transition-transform text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="p-6 pt-0 text-gray-400">
+                            Usa el comando /setup para iniciar la configuración guiada. También tenemos documentación completa en nuestro sitio web y soporte en Discord.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+                    <button class="faq-question w-full p-6 text-left flex justify-between items-center hover:bg-white/10 transition-colors">
+                        <span class="text-lg font-semibold text-white">¿Qué plataformas de música soporta?</span>
+                        <svg class="w-6 h-6 transform transition-transform text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="p-6 pt-0 text-gray-400">
+                            Soportamos YouTube, Spotify, SoundCloud, Bandcamp y muchas otras plataformas. La reproducción es en alta calidad y sin interrupciones.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 px-6 py-12 lg:px-16 border-t border-white/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex gap-3 items-center mb-4">
+                        <img src="https://i.ibb.co/PzggSDNy/image.png" alt="Sync Bot" class="w-10 h-10 rounded-lg">
+                        <h3 class="text-xl font-bold text-white">Sync Bot</h3>
+                    </div>
+                    <p class="text-gray-400">El mejor bot multipropósito para Discord.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Producto</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition-colors">Características</a></li>
+                        <li><a href="#premium" class="text-gray-400 hover:text-white transition-colors">Premium</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Documentación</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Términos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-white/10 flex justify-center items-center">
+                <p class="text-gray-400">© 2024 Sync Bot. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FAQ Toggle Script -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            const icon = question.querySelector('svg');
+            
+            question.addEventListener('click', () => {
+                const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+                
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        const otherAnswer = otherItem.querySelector('.faq-answer');
+                        const otherIcon = otherItem.querySelector('.faq-question svg');
+                        otherAnswer.style.maxHeight = '0px';
+                        otherIcon.style.transform = 'rotate(0deg)';
+                    }
+                });
+                
+                // Toggle current item
+                if (isOpen) {
+                    answer.style.maxHeight = '0px';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
